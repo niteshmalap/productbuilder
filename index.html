@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nitesh Malap, product builder</title>
+<meta name="description" content="Nitesh Malap is a product designer in Rotterdam who builds products from the first question to the working version.">
+<link rel="icon" href="favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Nitesh Malap, product builder">
+<meta property="og:description" content="Nitesh Malap is a product designer in Rotterdam who builds products from the first question to the working version.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500..800&family=Funnel+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+[hidden]{display:none!important}
+.stage{background:var(--yellow);color:var(--ink);padding-bottom:30px}
+.stage :focus-visible{outline-color:var(--ink)}
+.open{border:2px solid var(--ink);border-radius:30px;padding:5px 15px;font-size:16px;font-weight:600;width:max-content;margin-bottom:22px}
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:1fr auto auto;grid-template-areas:"txt toy" "track track" "now now";gap:0 var(--gap);align-items:center;padding-top:20px}
+.hero>div:first-child{grid-area:txt}.hero .toy{grid-area:toy}.hero .track{grid-area:track}#now{grid-area:now}
+h1{margin:0;max-width:9.6em;font-size:clamp(40px,5.7vw,88px)}
+.hero h1+p{margin-top:24px;font-size:20px;max-width:33em}
+
+/* The toy: a question becomes a product */
+.toy{position:relative;width:min(100%,410px,50svh);aspect-ratio:1;justify-self:end}
+.t{position:absolute;left:0;top:0;margin:0;min-height:0;padding:0;border:2px solid transparent;background:var(--ink);transition:background .35s,border-color .35s,color .35s;transform-origin:center;display:block;overflow:hidden}
+.t.keep{background:var(--cobalt)}
+.t span{display:block;opacity:0;transition:opacity .12s}
+.s2 .t.keep{background:transparent;border:2px dashed var(--ink)}
+.s3 .card0{background:#fff;border-color:#fff}
+.s3 .q{background:transparent;border-color:transparent;overflow:visible}
+.s3 .o{background:#fff;border:2px solid #14172b45}
+.words .t span{opacity:1}
+.q span{font:650 calc(var(--u)*24)/1.16 var(--display);letter-spacing:-.015em}
+.o{text-align:left;color:var(--ink)}.o span{padding-inline:calc(var(--u)*16);font-size:max(15px,calc(var(--u)*17))}
+.s3 .o:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.o:active{transform:none}.s3 .o.yes1{background:var(--cobalt);border-color:var(--cobalt);color:#fff}.s3 .o.no1{text-decoration:line-through}
+#fb{position:absolute;left:16.500%;right:5%;top:80.500%;font-size:max(15px,calc(var(--u)*16.500));line-height:1.3;opacity:0;transition:opacity .12s}.words #fb{opacity:1}
+
+.track{position:relative;--th:60px}
+.node,.ic,.marks button{--x:calc(var(--th)/2 + (100% - var(--th))*var(--p,0))}
+.rail{position:absolute;left:calc(var(--th)/2);right:calc(var(--th)/2);top:calc(var(--th)/2 - 4px);height:8px;border-radius:9px;background:#14172b30}
+.rail i{display:block;height:100%;border-radius:9px;background:var(--ink);transform-origin:0 0}
+.node,.ic{position:absolute;top:0;left:var(--x);width:var(--th);height:var(--th);margin-left:calc(var(--th)/-2);border-radius:50%;pointer-events:none}
+.node{background:var(--yellow);border:3px solid #14172b;transition:background .3s}.node.past{background:var(--ink)}
+.ic{display:grid;place-items:center;color:var(--ink);transition:color .2s}.ic.past{color:var(--yellow)}.ic.lit{color:#fff}
+.ic svg{width:50%;height:50%;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.track input{position:relative;display:block;width:100%;height:var(--th);margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:grab}
+.track input::-webkit-slider-runnable-track{height:var(--th);background:none}
+.track input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--th);height:var(--th);border-radius:50%;background:var(--cobalt);border:0;transition:scale .3s var(--ease)}
+.track input:hover::-webkit-slider-thumb{scale:1.1}
+.track input::-moz-range-track{height:var(--th);background:none}
+.track input::-moz-range-thumb{width:var(--th);height:var(--th);border-radius:50%;background:var(--cobalt);border:0}
+.marks{position:relative;height:44px;margin-top:4px}
+.marks button{position:absolute;top:0;min-height:44px;padding:4px 0;border:0;border-radius:6px;font-size:18px;white-space:nowrap;opacity:.72;transition:opacity .3s}
+.marks button:nth-child(1){left:0}.marks button:nth-child(4){right:0}
+.marks button:nth-child(2),.marks button:nth-child(3){left:var(--x);translate:-50% 0}
+.marks [aria-pressed=true]{opacity:1}
+/* Each icon does its own small move when its step arrives */
+.lit .i0{animation:wag .7s var(--ease)}@keyframes wag{30%{transform:rotate(-16deg) scale(1.15)}65%{transform:rotate(12deg)}}
+.lit .i1 .up{animation:snip .28s 3 alternate ease-in-out}.lit .i1 .dn{animation:snip2 .28s 3 alternate ease-in-out}.i1 g{transform-origin:12px 12px}@keyframes snip{to{transform:rotate(13deg)}}@keyframes snip2{to{transform:rotate(-13deg)}}
+.lit .i2{animation:draw .8s ease-in-out}@keyframes draw{25%{transform:translate(-4px,2px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,2px)}}
+.lit .i3 path{stroke-dasharray:24;animation:tick .55s .1s var(--ease) both}@keyframes tick{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+#now.in{animation:in .45s var(--ease)}
+.stage:has(.pz) h1{padding-right:0!important}
+#now{font-size:20px;min-height:1.55em;margin-top:6px}
+
+/* Three projects */
+.band{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:30px var(--gap);align-items:center;padding:clamp(48px,7vw,96px) var(--gut);min-height:min(82svh,760px);text-decoration:none;position:relative}
+.band:focus-visible{outline-offset:-10px;outline-color:currentColor}
+.band .name{font-weight:600;font-size:20px}
+.band h2{margin:12px 0 20px;font-size:clamp(34px,4.9vw,74px)}
+.band .out{font-size:20px}
+.band .see{display:inline-block;margin-top:30px;font-weight:600;padding:12px 22px;border-radius:14px;border:2px solid currentColor;transition:background .2s,color .2s}
+.band svg{width:100%;max-height:52svh;overflow:visible}
+.b1{background:var(--cobalt);color:#fff}.b1:hover .see{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.b2{background:var(--yellow);color:var(--ink)}.b3{background:#CFDAFF;color:var(--ink)}
+.b2:hover .see,.b3:hover .see{background:var(--ink);border-color:var(--ink);color:#fff}
+.band svg *{transform-box:fill-box}
+.bar1{transform-origin:0 50%;transition:transform .8s var(--ease)}.on .bar1{transform:rotate(-78deg)}
+.ppl g{transition:transform 1.5s cubic-bezier(.5,0,.3,1);transition-delay:calc(var(--i)*.13s + .35s)}.on .ppl g{transform:translateX(247px)}
+.tl rect{transition:transform .8s cubic-bezier(.5,0,.8,.6),opacity .8s;transition-delay:calc(var(--i)*.05s)}
+.on .tl .x{transform:translateY(190px) rotate(var(--r));opacity:0}
+.tl .ghost{opacity:0;transition:opacity .4s 1s}.on .tl .ghost{opacity:1}
+.dr{transform-origin:50% 50%;transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform 1s var(--ease)}.on .dr{transform:none}
+.dr .btn{transition:fill .5s .3s,rx .5s .3s}.on .dr .btn{fill:var(--cobalt);rx:12px}
+.dr text{font:600 19px var(--text);fill:#fff}
+@media (min-width:821px) and (min-height:640px){.b1,.b2{position:sticky;top:0}.band{border-radius:36px 36px 0 0;margin-top:-36px;min-height:clamp(600px,100svh,1000px)}.work{background:var(--yellow);padding-top:36px}}
+
+/* Five stages */
+.path{position:relative;margin-top:clamp(70px,8vw,110px)}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 var(--gap);list-style:none;padding-top:44px}
+.five h3{margin-bottom:10px;font-size:clamp(24px,2.5vw,36px)}
+.five li{position:relative}.five li:before{content:"";position:absolute;left:0;top:-53px;width:18px;height:18px;border-radius:50%;background:var(--cobalt)}
+.five p+p{margin-top:12px}.five .what{font-weight:600}
+.line{position:absolute;left:0;right:0;top:-4px;height:8px;border-radius:9px;background:#14172b1c}.line i{display:block;height:100%;border-radius:9px;background:var(--cobalt);transform-origin:0 0}
+.walker{position:absolute;left:calc(100% - 40px);top:-60px;width:34px;height:56px}
+
+/* Currently building */
+.now{background:var(--cobalt);color:#fff;padding-block:clamp(72px,10vw,150px)}
+.now .big{font-size:clamp(50px,9vw,138px);font-weight:750;line-height:.95;margin-top:14px}
+.now .lab{font-weight:600;font-size:20px}
+.now .two>p{font-size:20px}
+.log{list-style:none;display:grid;gap:16px}.log li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:16px;font-size:20px;line-height:1.4}
+.log svg{width:30px;height:30px}
+.said{background:#CFDAFF;color:var(--ink)}.said .big{font-size:clamp(32px,5.4vw,80px)}
+.said .by{margin-top:34px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.reach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px var(--gap);margin-top:clamp(36px,5vw,64px)}
+.reach>*{border-top:3px solid #ffffff50;padding-top:16px;text-decoration:none;transition:border-color .2s,color .2s}
+.reach b{display:block;font:650 clamp(26px,3vw,42px)/1.1 var(--display);letter-spacing:-.02em;margin-bottom:8px}
+.reach a:hover{border-color:var(--yellow);color:var(--yellow)}.reach .soon{opacity:.72}
+footer h2{max-width:12em;margin-top:0}
+@media (max-width:1020px){.five{grid-template-columns:minmax(0,1fr);gap:34px;padding:0 0 0 44px}.path{margin-top:48px}.five li:before{left:-44px;top:7px}.line{left:5px;right:auto;top:10px;bottom:60px;width:8px;height:auto}.line i{height:100%}.walker{display:none}}
+@media (max-width:820px){.hero,.band,.reach{grid-template-columns:minmax(0,1fr)}.hero{grid-template-rows:none;grid-template-areas:"txt" "track" "now" "toy";align-content:start}.hero .track{margin-top:18px}.toy{justify-self:start;margin-left:calc(min(100%,360px)*-.11);width:min(110%,396px)}.band{min-height:0}.band svg{max-height:300px;margin-top:34px}h1{max-width:none}#now{font-size:18px;min-height:3.1em}.track{--th:50px}.marks button{font-size:16px}.marks .w{display:none}.reach{gap:30px}}
+@media (max-width:480px){h1{font-size:38px}.open{font-size:15px;margin-bottom:14px}.hero{padding-top:12px}.hero h1+p{font-size:18px;line-height:1.45;margin-top:16px}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+.path{view-timeline:--five block}
+.line i{animation:grow linear both;animation-timeline:--five;animation-range:entry 30% cover 55%}@keyframes grow{from{transform:scaleX(0)}}
+.walker{animation:walk linear both;animation-timeline:--five;animation-range:entry 30% cover 55%}@keyframes walk{from{left:-8px}}
+@media (max-width:1020px){.line i{animation-name:growy}@keyframes growy{from{transform:scaleY(0)}}}}}
+@media (min-width:821px){.hero{grid-template-columns:var(--cols);grid-template-areas:"a a a a a a a b b b b b" "c c c c c c c c c c c c" "d d d d d d d d d d d d"}.hero>div:first-child{grid-area:a}.hero .toy{grid-area:b}.hero .track{grid-area:c}#now{grid-area:d}.band{grid-template-columns:var(--cols)}.band>div{grid-column:span 7}.band>svg{grid-column:span 5}}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Main" style="background-color:var(--yellow);color:var(--ink)"><a href="./" data-c="Home" aria-current="page" style="background-size:0">Nitesh Malap</a><a href="work/">Work</a><a href="about/">About</a><a href="resume/">Resume</a></nav>
+<main>
+<header class="stage" id="top">
+  <button id="pause" class="pz" data-c="Pause">Pause</button>
+  <div class="hero">
+    <div><p class="open">Open to product team roles</p><h1 aria-label="I build products from the first question to the working version.">I build products from the first question to the working version.</h1>
+      <p>I’m Nitesh, a product designer in Rotterdam with 20 years in banking, commerce, education and AI.</p></div>
+  <div class="track" id="track"><div class="rail" aria-hidden="true"><i id="fill"></i></div><div id="nodes" aria-hidden="true"></div>
+      <input id="r" type="range" min="0" max="3" step="0.01" value="0" aria-label="From question to working version" data-c="Drag">
+      <div id="icons" aria-hidden="true"></div>
+      <div class="marks" id="marks"><button data-c="Go">Question</button><button style="--p:.3333" data-c="Go">What to cut</button><button style="--p:.6667" data-c="Go">Prototype</button><button data-c="Go">Working<span class="w"> version</span></button></div></div>
+    <p id="now"></p>
+    <div class="toy" id="toy"></div>
+  </div>
+</header>
+
+<div class="work" id="work">
+<a class="band b1" href="homerevise/" data-c="Open">
+  <div><p class="name">HomeRevise</p><h2>People opened the pricing page. Nobody paid. What next?</h2><p class="out">It went from zero to daily sales in a one-week price test.</p><span class="see">Read the case study</span></div>
+  <svg viewBox="0 0 460 300" aria-hidden="true"><g class="ppl" id="ppl"></g><rect x="0" y="262" width="460" height="10" rx="5" fill="#fff"/><rect x="236" y="118" width="22" height="146" rx="8" fill="#14172B"/><rect class="bar1" x="244" y="138" width="190" height="18" rx="9" fill="#FFD93B"/></svg>
+</a>
+<a class="band b2" href="brainbite/" data-c="Open">
+  <div><p class="name">BrainBite</p><h2>It took 18 steps to join. Which would you cut?</h2><p class="out">I made the case for eight. The eight-step onboarding went live.</p><span class="see">Read the case study</span></div>
+  <svg viewBox="0 0 460 226" aria-hidden="true"><g class="tl" id="tl"></g></svg>
+</a>
+<a class="band b3" href="gteex/" data-c="Open">
+  <div><p class="name">GTEEX</p><h2>Change one colour. Will every button agree?</h2><p class="out">One design system, from the web portal to the drone.</p><span class="see">Read the case study</span></div>
+  <svg viewBox="0 0 460 300" aria-hidden="true" id="dr"></svg>
+</a>
+</div>
+
+<section class="light" id="stages">
+  <h2>Five stages, and what I did in each</h2>
+  <div class="path"><div class="line" aria-hidden="true"><i></i></div>
+    <svg class="walker" viewBox="0 0 34 56" aria-hidden="true"><circle cx="17" cy="11" r="10" fill="#14172B"/><path d="M3 56V38a14 14 0 0 1 28 0v18z" fill="#14172B"/></svg>
+    <ol class="five"><li><h3>Discover</h3><p class="what">Find out what people need.</p><p>I listened to HomeRevise’s customer calls before designing anything.</p></li>
+    <li><h3>Activate</h3><p class="what">Get them to value quickly.</p><p>I proposed cutting BrainBite’s onboarding from 18 steps to 8, and it went live.</p></li>
+    <li><h3>Adopt</h3><p class="what">Make features easy to find and use.</p><p>I designed quizzes to sit beside the animated lessons on HomeRevise’s home screen.</p></li>
+    <li><h3>Return</h3><p class="what">Give them a reason to come back.</p><p>HomeRevise’s AI quizzes turn a wrong answer into a short lesson.</p></li>
+    <li><h3>Monetize</h3><p class="what">Connect value to the business.</p><p>I helped find the lower price that took HomeRevise from zero to daily sales.</p></li></ol>
+  </div>
+</section>
+
+<section class="now" id="building">
+  <p class="lab">Currently building</p>
+  <h2 class="big">This website</h2>
+  <div class="two"><p>I plan each page, test it, decide what to change, and build it with Claude. These are some of the changes I asked for after testing it.</p>
+    <ul class="log" id="log"><li>A question flow never ended. It now counts to four and finishes.</li><li>A rating was only a number. It became stars.</li><li>Two sections were out of line. They line up now.</li></ul></div>
+</section>
+
+<section class="ask said" id="quote">
+  <p class="big" id="ask">“His ability to move between these technologies with precision was impressive.”</p>
+  <p class="by"><b>Client, drone project</b><span>Translated from Portuguese</span><a href="gteex/">Read the full quote in the GTEEX case study</a></p>
+</section>
+</main>
+<footer id="contact">
+  <h2>Hiring for a product team? Let’s talk.</h2>
+  <div class="reach">
+    <a href="https://www.linkedin.com/in/niteshamalap-product-builder/"><b>LinkedIn</b>Send me a message</a>
+    <a href="https://x.com/niteshamalap"><b>Twitter</b>@niteshamalap</a>
+    <a href="resume/"><b>Resume</b>See 20 years of work</a>
+  </div>
+  <div class="end"><b>Nitesh Malap</b><a href="#top">Back to top</a></div>
+</footer>
+<div id="ring" aria-hidden="true"><i></i></div><div id="tag" aria-hidden="true"><span></span></div><div id="dot" aria-hidden="true"></div>
+<script src="site.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const st={t:calm?3:0,pick:null};
+/* The words for each stop. Edit here */
+const now=['I find out why people aren’t getting value.','I decide what to cut and what to build.','I prototype it, so the team can try it.','I work with engineers until it ships. Go on, this one works.'];
+const quiz={q:'A page gets visitors but no sales. What comes first?',o:['Redesign the page','Add a new feature','Find out why'],right:2,yes:'That’s where I start too.',no:'Maybe later. First, find out why people stop.',start:'Choose an answer.'};
+
+/* One icon for each step */
+const icons=['<path d="M8 8.500a4 4 0 1 1 5.700 3.600c-1.100.6-1.700 1.300-1.700 2.700"/><path d="M12 19.500v.01" stroke-width="3.400"/>','<g class="up"><circle cx="6" cy="6" r="3"/><path d="M8.200 8.200L20 20"/></g><g class="dn"><circle cx="6" cy="18" r="3"/><path d="M8.200 15.800L20 4"/></g>','<path d="M4 20l1-4.500L16.300 4.200a2.200 2.200 0 0 1 3.300 3.300L8.300 18.900z"/><path d="M14 6.500l3.300 3.300"/>','<path d="M4.500 12.500l5 5L19.500 7"/>'];
+$('#nodes').innerHTML=icons.map((_,i)=>`<span class="node" style="--p:${i/3}"></span>`).join('');
+$('#icons').innerHTML=icons.map((p,i)=>`<span class="ic" style="--p:${i/3}"><svg class="i${i}" viewBox="0 0 24 24">${p}</svg></span>`).join('');
+const nodes=[...document.querySelectorAll('.node')],ics=[...document.querySelectorAll('.ic')];
+
+/* 13 blocks draw a question mark. Five stay and become the product, eight are cut */
+const px=[[2,6],[2,0],[1,1],[3,1],[2,4],[1,0],[3,0],[0,1],[4,1],[3,2],[4,2],[2,3],[3,3]];
+const toy=$('#toy'),bits=px.map(([c,r],i)=>{const e=document.createElement(i>1&&i<5?'button':'div');e.className='t'+(i<5?' keep':'')+(i===0?' card0':i===1?' q':i<5?' o':'');if(i>=1&&i<5)e.innerHTML=`<span>${i===1?quiz.q:quiz.o[i-2]}</span>`;toy.append(e);
+  const a=[63+c*56,7+r*56,50,50,12,0,1];
+  const b=i<5?[44+i*66,110,50,50,12,0,1]:[8+(i-5)*48,330-(i%3)*16,50,50,12,(i*67)%80-40,1];
+  const card=[[40,22,360,356,26],[66,48,308,66,10],[66,130,308,50,12],[66,190,308,50,12],[66,250,308,50,12]][i];
+  const d=card?[...card,0,1]:[8+(i-5)*48,470,50,50,12,(i*97)%200-100,0];return{e,f:[a,b,d,d,a]}});
+const fb=document.createElement('p');fb.id='fb';fb.setAttribute('aria-live','polite');toy.append(fb);
+const opts=bits.slice(2,5).map(b=>b.e);opts.forEach((o,i)=>{o.dataset.c='Choose';o.onclick=()=>{st.pick=i;wait(6000);answer()}});
+const answer=()=>{opts.forEach((o,i)=>{o.classList.toggle('yes1',st.pick===i&&i===quiz.right);o.classList.toggle('no1',st.pick===i&&i!==quiz.right)});fb.textContent=st.pick===null?quiz.start:st.pick===quiz.right?quiz.yes:quiz.no};
+const r=$('#r'),marks=[...document.querySelectorAll('#marks button')];let shown=-1,u=1;
+/* t runs from 0 to 3, and from 3 to 4 the product turns back into the question */
+const soft=q=>q*q*(3-2*q),back=q=>1+2.1*(q-1)**3+1.1*(q-1)**2;
+const draw=()=>{const t=st.t,k=Math.min(3,Math.floor(t)),p=t-k;
+  bits.forEach(({e,f},i)=>{const q=Math.max(0,Math.min(1,p*1.45-(i*5%13)*.034)),m=back(soft(q)),[x,y,w,h,R,a,o]=f[k].map((v,j)=>v+(f[k+1][j]-v)*(j===6?q:m));
+    Object.assign(e.style,{transform:`translate(${x*u}px,${(y-((k===0&&i<5)||k===3?Math.sin(q*Math.PI)*26:0))*u}px) rotate(${a}deg)`,width:w*u+'px',height:h*u+'px',borderRadius:Math.max(0,R*u)+'px',opacity:o})});
+  const s=Math.round(t)%4,v=t>3?3*(1-soft(t-3)):t;r.value=v;$('#fill').style.transform=`scaleX(${v/3})`;
+  nodes.forEach((n,i)=>{const on=Math.abs(v-i)<.2,past=v>i;n.classList.toggle('past',past);ics[i].classList.toggle('past',past);ics[i].classList.toggle('lit',on)});
+  const look='toy s'+(t>3.1?0:s)+(Math.abs(t-3)<.05?' words':'');if(toy.className!==look)toy.className=look;
+  if(s!==shown){shown=s;const w=$('#now');w.textContent=now[s];w.classList.remove('in');w.getBoundingClientRect();w.classList.add('in');r.setAttribute('aria-valuetext',marks[s].textContent);marks.forEach((b,i)=>b.setAttribute('aria-pressed',i===s));opts.forEach(o=>{o.disabled=s<3;o.tabIndex=s<3?-1:0})}};
+let raf=0,moving=false;
+const go=(to,ms=800)=>{cancelAnimationFrame(raf);if(calm){st.t=to;return draw()}const a=st.t,t0=performance.now();moving=true;const step=n=>{const k=Math.max(0,Math.min(1,(n-t0)/ms));st.t=a+(to-a)*k;
+    if(k===1){moving=false;if(st.t>=4){st.t=0;st.pick=null;answer()}}draw();if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+
+/* The loop. It waits while someone points at it, uses it or tabs into it, and carries on a few seconds later */
+const hold=[1700,1700,1700,3600];let rest=performance.now()+hold[0],run=!calm,over=false,near=true,down=false;
+const busy=()=>over||down||!!document.activeElement?.matches('#toy *,#marks *,#r')&&document.activeElement.matches(':focus-visible');
+const wait=ms=>rest=Math.max(rest,performance.now()+ms);
+setInterval(()=>{const n=performance.now();if(!run||moving)return;if(busy()||!near||document.hidden)return void wait(900);if(n<rest)return;$('#now').removeAttribute('aria-live');const s=Math.round(st.t)%4;go(s+1,s===3?1250:1000);rest=n+(s===3?1250:1000)+hold[(s+1)%4]},100);
+new IntersectionObserver(e=>near=e.at(-1).isIntersecting,{threshold:.2}).observe($('.stage'));
+for(const e of[toy,$('#track')]){e.onpointerenter=x=>{if(x.pointerType==='mouse')over=true};e.onpointerleave=()=>over=false}
+const mine=()=>{cancelAnimationFrame(raf);moving=false;if(st.t>3){st.t=0}wait(6000);$('#now').setAttribute('aria-live','polite')};
+$('#pause').hidden=calm;$('#pause').onclick=e=>{run=!run;rest=0;e.currentTarget.textContent=e.currentTarget.dataset.c=run?'Pause':'Play'};
+r.onpointerdown=()=>down=true;addEventListener('pointerup',()=>down=false);addEventListener('pointercancel',()=>down=false);
+r.oninput=()=>{const v=+r.value,from=st.t>3?3:st.t;mine();if(Math.abs(v-from)>.45)return go(v,Math.max(350,Math.abs(v-from)*330));st.t=v;draw()};
+r.onchange=()=>{const to=Math.round(+r.value);go(to,Math.max(260,Math.abs(to-st.t)*420))};
+r.onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();mine();go(Math.max(0,Math.min(3,Math.round(st.t)+d)))};
+marks.forEach((b,i)=>b.onclick=()=>{mine();go(i,Math.max(500,Math.abs(i-st.t)*600))});
+new ResizeObserver(()=>{u=toy.clientWidth/400;toy.style.setProperty('--u',u+'px');draw()}).observe(toy);
+
+/* Small scenes in the three bands */
+$('#ppl').innerHTML=[0,1,2,3].map(i=>`<g style="--i:${i}"><circle cx="${190-i*52}" cy="196" r="17" fill="#fff"/><path d="M${168-i*52} 262v-24a22 22 0 0 1 44 0v24z" fill="#fff"/></g>`).join('');
+const keep=[0,6,7,8,11,15,16,17];
+$('#tl').innerHTML=Array.from({length:18},(_,i)=>{const x=(i%6)*78,y=Math.floor(i/6)*78,k=keep.includes(i);return(k?'':`<rect class="ghost" x="${x+2}" y="${y+2}" width="62" height="62" rx="13" fill="none" stroke="#14172B" stroke-width="2.500" stroke-dasharray="7 6"/>`)+`<rect class="${k?'':'x'}" style="--i:${i};--r:${(i*53)%80-40}deg" x="${x}" y="${y}" width="66" height="66" rx="14" fill="${k?'#2443D0':'#14172B'}"/>`}).join('');
+$('#dr').innerHTML=[[20,20,-14,22,-9,'#3E5FE0',2],[260,20,18,-16,8,'#14172B',26],[20,170,10,-18,7,'#1A2F96',12],[260,170,-20,20,-7,'#2F6BE0',4]].map(([x,y,dx,dy,a,c,rx])=>`<g class="dr" style="--x:${dx}px;--y:${dy}px;--r:${a}deg"><g transform="translate(${x} ${y})" fill="#14172B"><path d="M70 42L52 74M110 42L128 74" stroke="#14172B" stroke-width="3"/><rect x="62" y="16" width="56" height="27" rx="13"/><rect x="30" y="20" width="120" height="7" rx="3.500"/><rect x="31" y="6" width="7" height="27" rx="3.500"/><rect x="142" y="6" width="7" height="27" rx="3.500"/><circle cx="90" cy="29.500" r="6" fill="#fff"/><g fill="#2443D0"><ellipse cx="34.500" cy="5" rx="31" ry="3.600"/><ellipse cx="145.500" cy="5" rx="31" ry="3.600"/></g><rect class="btn" x="36" y="70" width="108" height="46" rx="${rx}" style="fill:${c}"/><text x="90" y="99.500" text-anchor="middle">Assign</text></g></g>`).join('');
+document.querySelectorAll('.dr .btn').forEach(b=>{b.dataset.f=b.style.fill;b.style.fill='';b.setAttribute('fill',b.dataset.f)});
+const bands=[...document.querySelectorAll('.band')];
+if(calm)bands.forEach(b=>b.classList.add('on'));else{
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.closest('.band').classList.toggle('on',e.isIntersecting)),{threshold:.75});bands.forEach(b=>io.observe(b.querySelector('svg')));
+  bands.forEach(b=>b.onpointerenter=e=>{if(e.pointerType!=='mouse'||!b.classList.contains('on'))return;b.classList.remove('on');setTimeout(()=>b.classList.add('on'),650)})}
+document.querySelectorAll('#log li').forEach(l=>{l.innerHTML=`<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#FFD93B"/><path d="M8.500 15.500l4.500 4.500 8.500-9.500" fill="none" stroke="#14172B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${l.innerHTML}</span>`});
+
+const boot=d=>{if(d&&typeof d.t==='number')Object.assign(st,{pick:d.pick??null,t:Math.round(d.t)%4});answer();draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>st);hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>

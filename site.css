@@ -1,0 +1,155 @@
+/* Change the look here */
+:root{--cobalt:#2443D0;--yellow:#FFD93B;--ink:#14172B;--paper:#F5F6F2;
+--display:"Funnel Display","Arial Rounded MT Bold",Arial,sans-serif;--text:"Funnel Sans",Arial,sans-serif;
+--gut:max(5vw,20px);--gap:32px;--cols:repeat(12,minmax(0,1fr));--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+@media (min-width:821px){:root{--gut:max(8.3333vw,calc(50vw - 600px))}}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--text);overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+h1,h2,h3,.big{font-family:var(--display);line-height:1.04;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(40px,6.6vw,96px);font-weight:700}
+h2{font-size:clamp(34px,5vw,68px);font-weight:700}
+h3{font-size:clamp(23px,2.3vw,31px);font-weight:650;line-height:1.14}
+p{max-width:62ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em}
+section,header,footer{padding-inline:var(--gut)}
+button{font:600 18px/1.25 var(--text);min-height:48px;border-radius:14px;padding:12px 22px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;transition:background .2s,color .2s,transform .35s var(--ease)}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:4px;border-radius:8px}
+main .light :focus-visible{outline-color:var(--cobalt)}
+
+/* The menu, the same on every page. It takes the colour of the section under it */
+.site{position:sticky;top:0;z-index:7;height:64px;display:flex;align-items:center;gap:32px;padding-inline:var(--gut);background:var(--paper);color:var(--ink);font-weight:600;transition:background-color .35s,color .35s}
+.site a{text-decoration:none;padding-block:9px;background:linear-gradient(currentColor,currentColor) 0 88%/0 2px no-repeat;transition:background-size .35s var(--ease)}
+.site a:hover,.site [aria-current]{background-size:100% 2px}
+.site a:first-child{margin-right:auto;font:700 20px var(--display);white-space:nowrap}
+.site :focus-visible{outline-color:currentColor}
+@media (max-width:480px){.site{gap:18px}.site a{font-size:17px}.site a:first-child{font-size:18px}}
+.pz{position:absolute;z-index:1;top:clamp(20px,3.4vh,40px);right:var(--gut);width:48px;height:48px;padding:0;border-radius:50%;font-size:0;display:grid;place-items:center}
+.pz:before{content:"";position:absolute;inset:0;margin:auto;width:15px;height:16px;border-inline:5px solid}
+.pz[data-c=Play]:before{width:0;height:0;border:solid transparent;border-width:9px 0 9px 15px;border-left-color:currentColor;translate:2px}
+.stage:has(.pz:not([hidden])) h1{padding-right:68px}
+
+/* First screen: the decision */
+.stage{background:var(--cobalt);color:#fff;min-height:calc(min(100svh,1000px) - 64px);display:flex;flex-direction:column;padding-block:14px 34px;position:relative}
+h1{margin-top:clamp(10px,2.4vh,28px);max-width:14.5em}
+h1 span{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.13em;margin-bottom:-.13em}
+h1 i{display:inline-block;font-style:normal;animation:rise .9s var(--ease) both;animation-delay:calc(var(--n)*55ms)}
+@keyframes rise{from{transform:translateY(108%) rotate(5deg)}}
+.field{position:relative;flex:1 1 230px;min-height:210px;margin-inline:calc(var(--gut)*-1)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 5vw;align-items:start;min-height:188px}
+.play p{margin-top:10px;font-size:19px}
+.opts{display:flex;flex-wrap:wrap;gap:12px}
+.opts button,.yes{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.opts button:hover,.yes:hover{background:#fff;border-color:#fff}
+.opts .was{background:none;color:#fff;border-color:#ffffff90}
+.opts .was:hover{background:#ffffff1f;border-color:#fff}
+.opts .plain{background:none;color:#fff;border-color:transparent;text-decoration:underline;text-underline-offset:.25em}
+.in{animation:in .5s var(--ease)}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+
+/* Reading sections */
+.light{padding-block:clamp(72px,10vw,150px)}
+.facts{display:grid;gap:clamp(28px,4vw,48px)}
+.facts div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px 5vw;align-items:baseline}
+.facts dt{font-weight:600}
+.facts dd{font:550 clamp(22px,2.7vw,36px)/1.25 var(--display);letter-spacing:-.012em;text-wrap:pretty}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 7vw;margin-top:clamp(28px,4vw,56px)}
+.ask{background:var(--ink);color:#fff;padding-block:clamp(84px,12vw,180px)}
+.ask .big{font-size:clamp(34px,6.2vw,92px);font-weight:700;max-width:15em}
+.ask .two p{font-size:20px}
+
+/* The quiz */
+.quiz{background:var(--yellow);padding-block:clamp(64px,8vw,120px)}
+.quiz :focus-visible{outline-color:var(--ink)}
+.quiz .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px 6vw;align-items:start}
+.quiz h2+p{margin-top:20px}
+.card{background:#fff;border-radius:26px;padding:clamp(22px,3vw,42px);min-height:460px;display:flex;flex-direction:column;gap:14px}
+.card .bar{height:8px;border-radius:9px;background:#14172b1c;overflow:hidden}.card .bar i{display:block;height:100%;background:var(--cobalt);border-radius:9px;transition:width .6s var(--ease)}
+.card h3{margin:8px 0 6px}
+.card button{text-align:left;border-color:#14172b45}
+.card button:hover:not(:disabled){background:var(--ink);color:#fff}
+.card button:disabled{cursor:default;opacity:.55}
+.card .right{background:var(--cobalt);color:#fff;border-color:var(--cobalt);opacity:1!important}
+.card .wrong{text-decoration:line-through}
+.card .next{background:var(--ink);color:#fff;border-color:var(--ink);align-self:start}
+.card .next:hover{background:var(--cobalt)!important}
+.card .hint{border-color:transparent;padding-inline:0;align-self:start;text-decoration:underline;text-underline-offset:.25em}
+.card .hint:hover{background:none!important;color:var(--cobalt)!important}
+.why{padding:16px 18px;border-radius:14px;background:var(--paper)}
+.built{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 3vw;margin-top:clamp(48px,6vw,88px);list-style:none}
+.built h3{margin-bottom:8px}
+
+/* Trade-offs */
+.lever{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 5vw;margin:clamp(34px,5vw,64px) 0;padding:clamp(24px,4vw,56px);border-radius:28px;background:var(--cobalt);color:#fff}
+.lever label{grid-column:1/-1;font:650 clamp(22px,2.3vw,30px)/1.2 var(--display)}
+.lever input{grid-column:1/-1;width:100%;height:56px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:grab}
+.lever input::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--yellow) var(--v),#ffffff55 0)}
+.lever input::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;margin-top:-22px;border-radius:50%;background:var(--yellow);border:0;transition:transform .3s var(--ease)}
+.lever input:hover::-webkit-slider-thumb{transform:scale(1.12)}
+.lever input::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--yellow) var(--v),#ffffff55 0)}
+.lever input::-moz-range-thumb{width:52px;height:52px;border-radius:50%;background:var(--yellow);border:0}
+.ends{grid-column:1/-1;display:flex;justify-content:space-between;font-weight:600;margin-top:-10px}
+.m{height:clamp(90px,13vw,170px);display:flex;align-items:flex-end;margin-bottom:12px}
+.m i{display:block;width:100%;border-radius:16px;background:#fff;transition:height .45s var(--ease)}
+.lever output{grid-column:1/-1;font-size:20px;min-height:3.1em}
+.trade{display:grid;gap:clamp(36px,5vw,64px)}
+.trade div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px 5vw}
+.trade p+p{margin-top:14px}
+
+/* Results */
+.res{background:var(--cobalt);color:#fff;padding-block:clamp(72px,10vw,150px)}
+.res .two{align-items:stretch;row-gap:44px}.res .col{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:26px;align-content:start}
+.res .big{font-size:clamp(50px,9vw,138px);font-weight:750;line-height:.95;margin:0}
+.stars{--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.9l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.6l6.4-.8z' stroke='%23000' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E");aspect-ratio:5/1;background:#ffffff3d;-webkit-mask:var(--star) 0 0/20% 100% repeat-x;mask:var(--star) 0 0/20% 100% repeat-x}
+.stars i{display:block;height:100%;background:#fff}
+.score{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.score .top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.stars.now{width:102.7%;margin-left:-1.35%}.stars.now i{width:90%;background:var(--yellow)}
+.was28 b{display:block;margin-bottom:6px}.was28 .stars{width:clamp(120px,13vw,180px);margin-inline:-1.35%}
+.res .note{margin-top:clamp(30px,4vw,56px);font-size:20px}
+footer{background:var(--ink);color:#fff;padding-block:clamp(64px,8vw,120px) 34px}
+footer h2{margin:10px 0 18px}
+footer .end{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:clamp(56px,8vw,110px);align-items:center}
+footer .end :first-child{margin-right:auto}
+
+footer h2 a{text-decoration-thickness:3px}footer h2 a:hover{color:var(--yellow)}
+
+/* Cursor */
+#dot,#ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9;display:none}
+#dot{width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;mix-blend-mode:difference}
+#ring i{display:block;width:40px;height:40px;margin:-20px;border-radius:50%;border:2px solid #fff;transition:scale .3s var(--ease)}
+#ring{mix-blend-mode:difference}#ring.on i{scale:1.5}
+#tag{position:fixed;left:0;top:0;z-index:9;pointer-events:none;display:none}
+#tag span{display:block;margin:30px 0 0 22px;padding:5px 13px;border-radius:30px;background:var(--ink);color:#fff;box-shadow:0 0 0 2px #fff;font:600 15px/1.3 var(--text);scale:0;transform-origin:0 0;transition:scale .25s var(--ease)}
+#tag.on span{scale:1}
+.cur #dot,.cur #ring,.cur #tag{display:block}.cur,.cur *{cursor:none!important}
+
+@media (max-width:820px){
+.play,.two,.quiz .wrap,.trade div,.facts div{grid-template-columns:minmax(0,1fr)}
+.built{grid-template-columns:repeat(2,minmax(0,1fr))}.play{min-height:330px;align-content:start}.field{min-height:180px}}
+@media (max-width:480px){footer .end:has(a+a) b{width:100%}.built{grid-template-columns:minmax(0,1fr)}.opts button{padding-inline:16px}.opts{gap:10px}h1{margin-top:18px}.lever{margin-inline:-8px}}
+
+/* Scroll motion, only where the browser supports it. Everything reads without it. */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+.quiz{animation:open linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+@keyframes open{from{clip-path:inset(0 9% 0 9% round 60px)}to{clip-path:inset(0 0 0 0 round 0)}}
+.ask .big span{animation:lit linear both;animation-timeline:view();animation-range:entry 60% cover 42%}
+@keyframes lit{from{opacity:.28}to{opacity:1}}
+.stars.now i{animation:fill linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+@keyframes fill{from{width:56%}to{width:90%}}
+}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}#pause{display:none}}
+
+/* The grid: 12 columns, 32px gutters, 120px margins at 1440. Content never gets wider than 1200px. Press G to see it */
+@media (min-width:821px){
+.two,.play,.quiz .wrap,.facts div,.trade div,.lever{grid-template-columns:var(--cols);column-gap:var(--gap)}
+.two>*,.lever>div:not(.ends){grid-column:span 6}
+.play>:first-child,.quiz .wrap>:first-child,.trade h3{grid-column:span 5}
+.play>:last-child,.quiz .wrap>:last-child,.trade div>:not(h3){grid-column:6/-1}
+.facts dt{grid-column:span 3}.facts dd{grid-column:4/-1}
+.built{column-gap:var(--gap)}}
+#grid{position:fixed;inset:0;z-index:8;pointer-events:none;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding-inline:var(--gut)}
+#grid i{background:#ff3b6b2e}
+@media (max-width:820px){#grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}#grid i:nth-child(n+5){display:none}}
