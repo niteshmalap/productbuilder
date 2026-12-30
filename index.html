@@ -26,7 +26,9 @@
 [hidden]{display:none!important}
 .stage{background:var(--yellow);color:var(--ink);padding-bottom:30px}
 .stage :focus-visible{outline-color:var(--ink)}
-.open{border:2px solid var(--ink);border-radius:30px;padding:5px 15px;font-size:16px;font-weight:600;width:max-content;margin-bottom:22px}
+.open{display:flex;align-items:center;gap:9px;background:var(--ink);color:#fff;border-radius:8px;padding:6px 13px 6px 11px;font-size:15px;line-height:1.4;font-weight:600;width:max-content;max-width:100%;margin-bottom:22px}
+.open::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--yellow);animation:ping 1.2s ease-out 4}
+@keyframes ping{from{box-shadow:0 0 0 0 #ffd93dcc}to{box-shadow:0 0 0 8px #ffd93d00}}
 .hero{flex:1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:1fr auto auto;grid-template-areas:"txt toy" "track track" "now now";gap:0 var(--gap);align-items:center;padding-top:20px}
 .hero>div:first-child{grid-area:txt}.hero .toy{grid-area:toy}.hero .track{grid-area:track}#now{grid-area:now}
 h1{margin:0;max-width:9.6em;font-size:clamp(40px,5.7vw,88px)}
@@ -114,7 +116,7 @@ h1{margin:0;max-width:9.6em;font-size:clamp(40px,5.7vw,88px)}
 footer h2{max-width:12em;margin-top:0}
 @media (max-width:1020px){.five{grid-template-columns:minmax(0,1fr);gap:34px;padding:0 0 0 44px}.path{margin-top:48px}.five li:before{left:-44px;top:7px}.line{left:5px;right:auto;top:10px;bottom:60px;width:8px;height:auto}.line i{height:100%}.walker{display:none}}
 @media (max-width:820px){.hero,.band,.reach{grid-template-columns:minmax(0,1fr)}.hero{grid-template-rows:none;grid-template-areas:"txt" "track" "now" "toy";align-content:start}.hero .track{margin-top:18px}.toy{justify-self:start;margin-left:calc(min(100%,360px)*-.11);width:min(110%,396px)}.band{min-height:0}.band svg{max-height:300px;margin-top:34px}h1{max-width:none}#now{font-size:18px;min-height:3.1em}.track{--th:50px}.marks button{font-size:16px}.marks .w{display:none}.reach{gap:30px}}
-@media (max-width:480px){h1{font-size:38px}.open{font-size:15px;margin-bottom:14px}.hero{padding-top:12px}.hero h1+p{font-size:18px;line-height:1.45;margin-top:16px}}
+@media (max-width:480px){h1{font-size:38px}.open{font-size:14px;margin-bottom:14px}.hero{padding-top:12px}.hero h1+p{font-size:18px;line-height:1.45;margin-top:16px}}
 @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
 .path{view-timeline:--five block}
 .line i{animation:grow linear both;animation-timeline:--five;animation-range:entry 30% cover 55%}@keyframes grow{from{transform:scaleX(0)}}
@@ -129,7 +131,7 @@ footer h2{max-width:12em;margin-top:0}
 <header class="stage" id="top">
   <button id="pause" class="pz" data-c="Pause">Pause</button>
   <div class="hero">
-    <div><p class="open">Open to product team roles</p><h1 aria-label="I build products from the first question to the working version.">I build products from the first question to the working version.</h1>
+    <div><p class="open">Open to work</p><h1 aria-label="I build products from the first question to the working version.">I build products from the first question to the working version.</h1>
       <p>I’m Nitesh Malap, a product designer in Rotterdam with 20 years in banking, commerce, education and AI.</p></div>
   <div class="track" id="track"><div class="rail" aria-hidden="true"><i id="fill"></i></div><div id="nodes" aria-hidden="true"></div>
       <input id="r" type="range" min="0" max="3" step="0.01" value="0" aria-label="From question to working version" data-c="Drag">
