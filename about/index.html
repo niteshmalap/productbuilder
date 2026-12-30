@@ -2,12 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>About Nitesh Malap</title>
-<meta name="description" content="About Nitesh Malap, a product designer in Rotterdam who started in code.">
+<title>About Nitesh Malap | Product designer in Rotterdam</title>
+<meta name="description" content="Nitesh Malap is a product designer in Rotterdam who started in code and now helps decide what gets built. Ask a question and read the answer.">
+<link rel="canonical" href="https://niteshmalap.github.io/productbuilder/about/">
 <link rel="icon" href="../favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nitesh Malap">
+<meta property="og:title" content="About Nitesh Malap | Product designer in Rotterdam">
+<meta property="og:description" content="Nitesh Malap is a product designer in Rotterdam who started in code and now helps decide what gets built. Ask a question and read the answer.">
+<meta property="og:url" content="https://niteshmalap.github.io/productbuilder/about/">
+<meta property="og:image" content="https://niteshmalap.github.io/productbuilder/share/about.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nitesh Malap. I started in code. Now I help decide what gets built.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@niteshamalap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "url": "https://niteshmalap.github.io/productbuilder/about/", "name": "About Nitesh Malap | Product designer in Rotterdam", "mainEntity": {"@type": "Person", "@id": "https://niteshmalap.github.io/productbuilder/#nitesh", "name": "Nitesh Malap", "alternateName": "Nitesh A Malap", "jobTitle": "Senior Product Designer", "description": "Product designer and product builder in Rotterdam", "url": "https://niteshmalap.github.io/productbuilder/", "address": {"@type": "PostalAddress", "addressLocality": "Rotterdam", "addressCountry": "NL"}, "knowsAbout": ["Product design", "Product strategy", "UX design", "User research", "Pricing", "Onboarding", "Design systems", "AI products"], "sameAs": ["https://www.linkedin.com/in/niteshamalap-product-builder/", "https://x.com/niteshamalap"]}}]}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="About Nitesh Malap">
-<meta property="og:description" content="About Nitesh Malap, a product designer in Rotterdam who started in code.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500..800&family=Funnel+Sans:wght@400..700&display=swap">
 <link rel="stylesheet" href="../site.css">
@@ -42,7 +53,7 @@ footer h2{max-width:12em;margin-top:0}
 <main>
 <header class="stage" id="top">
   <h1 aria-label="I started in code. Now I help decide what gets built.">I started in code. Now I help decide what gets built.</h1>
-  <div class="two"><p>I’m Nitesh, a product designer in Rotterdam. In 2006 I was building brokerage screens in HTML, CSS and JavaScript. Since then I have worked in banking, commerce, education and AI, first in Mumbai and now in the Netherlands.</p><p>Today I work on the whole product: finding out why people aren’t getting value, deciding what to cut or build, prototyping it, and working with engineers until it ships.</p></div>
+  <div class="two"><p>I’m Nitesh Malap, a product designer in Rotterdam. In 2006 I was building brokerage screens in HTML, CSS and JavaScript. Since then I have worked in banking, commerce, education and AI, first in Mumbai and now in the Netherlands.</p><p>Today I work on the whole product: finding out why people aren’t getting value, deciding what to cut or build, prototyping it, and working with engineers until it ships.</p></div>
 </header>
 <section class="talk" id="talk">
   <h2>Ask me something</h2>
@@ -73,15 +84,15 @@ footer h2{max-width:12em;margin-top:0}
 <script>
 {
 const $=s=>document.querySelector(s);
-const HR='../homerevise/',BB='../brainbite/',GT='../gteex/';
+const pricing='../learning-app-pricing/',onboarding='../onboarding-redesign/',system='../drone-design-system/';
 /* Edit questions and answers here: question, answer, link, link text */
 const qa=[
- ['What do you do first?','I listen. At HomeRevise I went through recorded customer calls before designing anything.',HR,'Read the HomeRevise case study'],
- ['How do you work with engineers?','I start from the technology they use. At GTEEX that was React for the portal and Material Design for the drones’ Android interface.',GT,'Read the GTEEX case study'],
- ['Do you lead or design?','Both. At BrainBite I led the product, UX and UI designers. At GTEEX I was the only product designer.',BB,'Read the BrainBite case study'],
- ['How do you decide on AI?','I look at the running cost first. I did that before I proposed the AI quizzes at HomeRevise.',HR,'Read the HomeRevise case study'],
+ ['What do you do first?','I listen. For a school learning app, I went through customer calls before designing anything.',pricing,'Read the pricing case study'],
+ ['How do you work with engineers?','I start from the technology they use. For a drone company, that was React for the portal and Material Design for the drones’ Android interface.',system,'Read the design system case study'],
+ ['Do you lead or design?','Both. On an AI learning app I led the product, UX and UI designers. On a drone portal I was the only product designer.',onboarding,'Read the onboarding case study'],
+ ['How do you decide on AI?','I look at the running cost first. I did that before I proposed AI quizzes for a learning app.',pricing,'Read the pricing case study'],
  ['Can you code?','Yes. I started with HTML, CSS and JavaScript in 2006. I plan and test this website and build it with Claude.'],
- ['What would you do differently?','At HomeRevise I didn’t interview students themselves. Next time I would watch a few of them use a quiz before launch.',HR,'Read the HomeRevise case study']];
+ ['What would you do differently?','On a learning app, I didn’t interview students themselves. Next time I would watch a few of them use a quiz before launch.',pricing,'Read the pricing case study']];
 const st={i:0},btn=()=>document.querySelectorAll('#qs button');
 const ask=i=>{st.i=i;const [,a,u,l]=qa[i];btn().forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
   $('#bub').innerHTML=`<p>${a.split(' ').map((w,n)=>`<span style="--n:${n}">${w}</span>`).join(' ')}</p>${u?`<a href="${u}">${l}</a>`:''}`;const m=$('#me');m.classList.remove('nod');m.getBoundingClientRect();m.classList.add('nod')};

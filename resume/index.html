@@ -2,12 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Nitesh Malap resume</title>
-<meta name="description" content="The interactive resume of Nitesh Malap, with 20 years of work in banking, commerce, education and AI.">
+<title>Resume | Nitesh Malap, senior product designer</title>
+<meta name="description" content="The interactive resume of Nitesh Malap, a senior product designer in Rotterdam with 20 years in banking, commerce, education and AI.">
+<link rel="canonical" href="https://niteshmalap.github.io/productbuilder/resume/">
 <link rel="icon" href="../favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nitesh Malap">
+<meta property="og:title" content="Resume | Nitesh Malap, senior product designer">
+<meta property="og:description" content="The interactive resume of Nitesh Malap, a senior product designer in Rotterdam with 20 years in banking, commerce, education and AI.">
+<meta property="og:url" content="https://niteshmalap.github.io/productbuilder/resume/">
+<meta property="og:image" content="https://niteshmalap.github.io/productbuilder/share/resume.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nitesh Malap. Product builder, 20 years in.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@niteshamalap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "url": "https://niteshmalap.github.io/productbuilder/resume/", "name": "Resume | Nitesh Malap, senior product designer", "mainEntity": {"@type": "Person", "@id": "https://niteshmalap.github.io/productbuilder/#nitesh", "name": "Nitesh Malap", "alternateName": "Nitesh A Malap", "jobTitle": "Senior Product Designer", "description": "Product designer and product builder in Rotterdam", "url": "https://niteshmalap.github.io/productbuilder/", "address": {"@type": "PostalAddress", "addressLocality": "Rotterdam", "addressCountry": "NL"}, "knowsAbout": ["Product design", "Product strategy", "UX design", "User research", "Pricing", "Onboarding", "Design systems", "AI products"], "sameAs": ["https://www.linkedin.com/in/niteshamalap-product-builder/", "https://x.com/niteshamalap"]}}]}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="Nitesh Malap resume">
-<meta property="og:description" content="The interactive resume of Nitesh Malap, with 20 years of work in banking, commerce, education and AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500..800&family=Funnel+Sans:wght@400..700&display=swap">
 <link rel="stylesheet" href="../site.css">
@@ -82,7 +93,7 @@
   <div class="short">
     <p id="ask">I find out why people aren’t getting value, decide what to cut or build, prototype it, and work with engineers until it ships.</p>
     <dl><div><dt>Based in</dt><dd>Rotterdam, Netherlands</dd></div><div><dt>Role</dt><dd>Senior Product Designer</dd></div><div><dt>Certified</dt><dd>Product Owner (CSPO)</dd></div><div><dt>Languages</dt><dd>English B2+, Dutch A2</dd></div></dl>
-    <div class="go"><a id="dl" href="Nitesh-Malap-resume.pdf" download data-c="Download">Download resume</a><a href="#time" data-c="Go">Walk through the years</a></div>
+    <div class="go"><a id="dl" href="Nitesh-Malap-resume.pdf" download data-c="Download">Download resume</a><a href="#time" data-c="Go">Walk through the years</a><a href="../work/">See the case studies</a></div>
     <p id="dls" role="status"></p>
   </div>
 </header>
@@ -114,7 +125,6 @@
 <script>
 {
 const $=s=>document.querySelector(s), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const HR='../homerevise/',BB='../brainbite/',GT='../gteex/';
 /* Edit jobs here: name, year it starts on the line, dates shown, role, what I did */
 const jobs=[
  ['Web design',2006,'2006 to 2008','Web Designer, Synergy Tech Solutions and Angel Broking',['Built brokerage interfaces in HTML, CSS and JavaScript.']],
@@ -124,8 +134,8 @@ const jobs=[
  ['Rage',2014,'2014 to 2019','UX UI Designer',['Took Monexo’s lending platform from requirements to a launch-ready product in 12 weeks.','Ran discovery and interviews for fintech, automotive, healthcare and recruitment clients.']],
  ['Skillnet',2019,'2019 to 2024','UX UI Designer',['Designed commerce products across buyers, products, orders, rewards and delivery.','Built reusable components for product, sales and development teams.']],
  ['SISAR',2024,'2024','Product Designer',['Designed AI workflows for UniSlate with product managers and engineers.','Redesigned the Stafide recruitment journey.']],
- ['BrainBite',2024.6,'2024 to 2025','Chief Experience Officer',['Led the product, UX and UI designers.',`Made the case for cutting onboarding from 18 steps to 8. <a href="${BB}">Read the case study</a>`]],
- ['Freelance',2025.6,'2025 to today','Independent product designer',[`<b>GTEEX:</b> built the design system for a drone management portal. <a href="${GT}">Read the case study</a>`,`<b>HomeRevise:</b> took a school app from zero to daily sales. <a href="${HR}">Read the case study</a>`]]];
+ ['BrainBite',2024.6,'2024 to 2025','Chief Experience Officer',['Led the product, UX and UI designers.',`Made the case for cutting onboarding from 18 steps to 8.`]],
+ ['Freelance',2025.6,'2025 to today','Independent product designer',[`<b>GTEEX:</b> built the design system for a drone management portal.`,`<b>HomeRevise:</b> led the research, reworked the pricing and designed an AI quiz for a school learning app.`]]];
 /* Edit skills here: name, year it joined, colour */
 const skills=[['Code',2006,'#fff'],['Interface design',2008,'#CFDAFF'],['Data',2012,'#8FA6FF'],['Research',2014,'#14172B'],['Design systems',2019,'#FFF0A8'],['Product and AI',2024,'#FFD93B']];
 const END=2026.9,st={t:calm?END:2006,need:null,used:calm};
@@ -170,14 +180,14 @@ $('#jobs').innerHTML=jobs.map(j=>`<button data-c="Open">${j[0]}</button>`).join(
 document.querySelectorAll('#jobs button').forEach((b,i)=>b.onclick=()=>go(i));
 $('#play').onclick=()=>{st.used=true;play()};if(calm)$('#play').remove();
 
-/* What are you hiring for? Need: [job, proof, link] */
+/* What are you hiring for? Need: [job, proof] */
 const needs={
- 'Pricing and growth':[['HomeRevise','Took the app from zero to daily sales in a one-week price test.',HR],['BrainBite','Owned the experience across pricing and subscriptions.',BB]],
- 'Onboarding':[['BrainBite','Made the case for cutting onboarding from 18 steps to 8. It went live as proposed.',BB]],
- 'Design systems':[['GTEEX','Built the design system for the portal as the only product designer, around the developers’ own technology.',GT],['Skillnet','Built reusable components for commerce products across five workflows.']],
- 'User research':[['HomeRevise','Used call recordings and app reviews to show that students needed practice.',HR],['Rage','Ran discovery and interviews for clients in fintech, automotive, healthcare and recruitment.']],
- 'AI products':[['HomeRevise','Designed AI QuizBuddy, which turns each chapter into practice.',HR],['BrainBite','Led the design of an AI learning product for children and parents.',BB],['SISAR','Designed AI workflows for UniSlate with product managers and engineers.']],
- 'Data-heavy tools':[['GTEEX','Designed a portal for managing drones.',GT],['IRIS','Designed dashboards and data visualisations for seven finance products.']],
+ 'Pricing and growth':[['HomeRevise','Studied why parents hesitate to pay, then reworked the pricing of a school learning app.'],['BrainBite','Owned the experience across pricing and subscriptions.']],
+ 'Onboarding':[['BrainBite','Made the case for cutting onboarding from 18 steps to 8. It went live as proposed.']],
+ 'Design systems':[['GTEEX','Built the design system for the portal as the only product designer, around the developers’ own technology.'],['Skillnet','Built reusable components for commerce products across five workflows.']],
+ 'User research':[['HomeRevise','Used call recordings and app reviews to show that students needed practice.'],['Rage','Ran discovery and interviews for clients in fintech, automotive, healthcare and recruitment.']],
+ 'AI products':[['HomeRevise','Designed an AI quiz that turns each chapter into practice.'],['BrainBite','Led the design of an AI learning product for children and parents.'],['SISAR','Designed AI workflows for UniSlate with product managers and engineers.']],
+ 'Data-heavy tools':[['GTEEX','Designed a portal for managing drones.'],['IRIS','Designed dashboards and data visualisations for seven finance products.']],
  'Zero to launch':[['Rage','Took Monexo’s lending platform from requirements to a launch-ready product in 12 weeks.']],
  'Designers who code':[['Rage','Built the working HTML prototype for Monexo.'],['Arrk','Took interfaces from design through front-end code.'],['Web design','Built brokerage interfaces in HTML, CSS and JavaScript.']]};
 const all=['HomeRevise','GTEEX','BrainBite','SISAR','Skillnet','Rage','IRIS','Arrk','Powerweave','Web design'];
@@ -185,7 +195,7 @@ $('#names').innerHTML=all.map(n=>`<li>${n}</li>`).join('');
 $('#pick').innerHTML=Object.keys(needs).map(n=>`<button data-c="Choose" aria-pressed="false">${n}</button>`).join('');
 const need=n=>{st.need=n;const p=needs[n];document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));
   $('#names').className=p?'':'all';document.querySelectorAll('#names li').forEach(l=>l.classList.toggle('hit',!!p?.some(x=>x[0]===l.textContent)));
-  $('#proof').innerHTML=p?p.map(([j,t,a])=>`<div class="in"><b>${j}</b><p>${t}${a?` <a href="${a}">Read the case study</a>`:''}</p></div>`).join(''):'<div><b>Nothing chosen yet</b><p>Choose one of the needs above and the proof appears here.</p></div>'};
+  $('#proof').innerHTML=p?p.map(([j,t])=>`<div class="in"><b>${j}</b><p>${t}</p></div>`).join(''):'<div><b>Nothing chosen yet</b><p>Choose one of the needs above and the proof appears here.</p></div>'};
 $('#pick').onclick=e=>{const b=e.target.closest('button');if(b)need(b.textContent)};
 
 /* Start, and keep the reader's place when the page is updated */

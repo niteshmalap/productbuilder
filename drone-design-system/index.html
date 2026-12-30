@@ -2,12 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>GTEEX case study</title>
-<meta name="description" content="Case study: one design system for GTEEX, from the web portal to the drone.">
+<title>Drone portal design system: case study | Nitesh Malap</title>
+<meta name="description" content="A design system case study by Nitesh Malap: one system for a drone management portal in React and the drones’ Android interface.">
+<link rel="canonical" href="https://niteshmalap.github.io/productbuilder/drone-design-system/">
 <link rel="icon" href="../favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nitesh Malap">
+<meta property="og:title" content="Drone portal design system: case study | Nitesh Malap">
+<meta property="og:description" content="A design system case study by Nitesh Malap: one system for a drone management portal in React and the drones’ Android interface.">
+<meta property="og:url" content="https://niteshmalap.github.io/productbuilder/drone-design-system/">
+<meta property="og:image" content="https://niteshmalap.github.io/productbuilder/share/drone-design-system.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nitesh Malap. Change one colour. Will nine buttons agree?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@niteshamalap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Change one colour. Will nine buttons agree?", "description": "A design system case study by Nitesh Malap: one system for a drone management portal in React and the drones’ Android interface.", "url": "https://niteshmalap.github.io/productbuilder/drone-design-system/", "image": "https://niteshmalap.github.io/productbuilder/share/drone-design-system.png", "author": {"@type": "Person", "@id": "https://niteshmalap.github.io/productbuilder/#nitesh", "name": "Nitesh Malap", "alternateName": "Nitesh A Malap", "jobTitle": "Senior Product Designer", "description": "Product designer and product builder in Rotterdam", "url": "https://niteshmalap.github.io/productbuilder/", "address": {"@type": "PostalAddress", "addressLocality": "Rotterdam", "addressCountry": "NL"}, "knowsAbout": ["Product design", "Product strategy", "UX design", "User research", "Pricing", "Onboarding", "Design systems", "AI products"], "sameAs": ["https://www.linkedin.com/in/niteshamalap-product-builder/", "https://x.com/niteshamalap"]}}]}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="GTEEX case study">
-<meta property="og:description" content="Case study: one design system for GTEEX, from the web portal to the drone.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500..800&family=Funnel+Sans:wght@400..700&display=swap">
 <link rel="stylesheet" href="../site.css">
@@ -68,12 +79,6 @@ h1{max-width:13em;font-size:clamp(38px,5.6vw,82px)}
 .air .lift{animation:bob 2.6s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-6px)}}
 .note{font-size:18px}
 
-.said{background:#CFDAFF}
-.said figure{margin:clamp(34px,5vw,64px) 0 0}
-.said blockquote{margin:0}
-.said blockquote p{font:550 clamp(22px,2.7vw,36px)/1.32 var(--display);letter-spacing:-.012em;max-width:34em}.said blockquote p+p{margin-top:.8em}
-.said mark{background:var(--yellow);color:inherit;padding:.04em .18em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-figcaption{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:32px}
 .end2{background:var(--yellow);padding-block:clamp(72px,10vw,150px);overflow:hidden}
 .end2 .big{font-size:clamp(50px,10.5vw,170px);font-weight:750;line-height:.95}
 .pass{display:block;width:clamp(150px,20vw,290px);margin-bottom:26px;overflow:visible}
@@ -105,16 +110,16 @@ figcaption{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:32px}
 
 <section class="light" id="story">
   <dl class="facts">
-    <div><dt>Problem</dt><dd>GTEEX wanted a new interface for its drone management portal, but had only a style guide to build it from.</dd></div>
-    <div><dt>My part</dt><dd>I was the only product designer, working as a consultant with the product manager and developers from October 2025 to March 2026.</dd></div>
+    <div><dt>Problem</dt><dd>A drone company wanted a new interface for its management portal, but had only a style guide to build it from.</dd></div>
+    <div><dt>My part</dt><dd>I was the only product designer, working as a consultant with the product manager and developers.</dd></div>
     <div><dt>Outcome</dt><dd>A design system for the portal, then a second project to carry it onto the drones’ own Android interface.</dd></div>
   </dl>
-  <div class="two" style="margin-top:clamp(64px,9vw,130px)"><h2>A style guide is not a design system</h2><div><p>The brief was to create a new interface and improve the design system. When I audited what existed, there was very little system to improve. The style guide had no design tokens and no defined values behind it.</p><p style="margin-top:14px">Developers then have to interpret each screen for themselves, and the same element drifts from one screen to the next. I treated the job as building the foundation, not refreshing the look.</p><p style="margin-top:14px">The nine buttons above are an example made for this page, not a count from GTEEX.</p></div></div>
+  <div class="two" style="margin-top:clamp(64px,9vw,130px)"><h2>A style guide is not a design system</h2><div><p>The brief was to create a new interface and improve the design system. When I audited what existed, there was very little system to improve. The style guide had no design tokens and no defined values behind it.</p><p style="margin-top:14px">Developers then have to interpret each screen for themselves, and the same element drifts from one screen to the next. I treated the job as building the foundation, not refreshing the look.</p><p style="margin-top:14px">The nine buttons above are an example made for this page, not a count from the real product.</p></div></div>
 </section>
 
 <section class="ask">
   <p class="big" id="ask">What are you building with?</p>
-  <div class="two"><p>I asked the developers this before choosing a direction. The portal used React, and the software on the drones ran on Android.</p><p>So the portal got its own design system with shared Figma patterns. The drone got Material Design, adapted to the GTEEX brand.</p></div>
+  <div class="two"><p>I asked the developers this before choosing a direction. The portal used React, and the software on the drones ran on Android.</p><p>So the portal got its own design system with shared Figma patterns. The drone got Material Design, adapted to the company’s brand.</p></div>
 </section>
 
 <section class="move" id="move">
@@ -128,14 +133,14 @@ figcaption{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:32px}
         <div class="row"><label for="ht">Height</label><input id="ht" type="range" min="0" max="100" value="60" data-c="Drag"></div></div>
       <div class="under" aria-hidden="true"><svg class="stand" width="220" height="104" viewBox="0 0 220 104" fill="#14172B"><path d="M82 0h56l10 84H72z"/><rect x="20" y="82" width="180" height="22" rx="11"/></svg>
         <svg class="carry" width="330" height="130" viewBox="0 0 126 50"><rect x="52" y="0" width="22" height="20" fill="#14172B"/><use href="#drone" width="126" height="52"/><g fill="#fff"><ellipse class="rot" cx="23.500" cy="8" rx="22" ry="2.600"/><ellipse class="rot" cx="102.500" cy="8" rx="22" ry="2.600"/></g></svg></div></div>
-      <p class="note">These controls are examples drawn for this page, not GTEEX screens.</p></div>
+      <p class="note">These controls are examples drawn for this page, not the real screens.</p></div>
   </div>
 </section>
 
 <section class="light" id="tradeoffs">
   <h2 style="margin-bottom:clamp(34px,5vw,64px)">Hard trade-offs</h2>
   <div class="trade">
-    <div><h3>Two months, so foundations first</h3><p>The first contract was only two months long. The missing foundations had to come before anything decorative.</p></div>
+    <div><h3>Short on time, so foundations first</h3><p>Time was short. The missing foundations had to come before anything decorative.</p></div>
     <div><h3>Familiar parts over original ones</h3><p>On the drone, I used an established system instead of designing every component from scratch. The brand shows in the colours, not in reinvented controls.</p></div>
     <div><h3>One portal, two kinds of user</h3><p>Pilots need clear tasks and operational information. Managers need oversight and a way to assign work. The shared patterns had to serve both without turning them into two products.</p></div>
   </div>
@@ -144,13 +149,7 @@ figcaption{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:32px}
 <section class="end2">
   <svg class="pass" viewBox="0 0 126 40" aria-hidden="true"><use href="#drone" width="126" height="52"/><g fill="#2443D0"><ellipse class="rot" cx="23.500" cy="8" rx="22" ry="2.600"/><ellipse class="rot" cx="102.500" cy="8" rx="22" ry="2.600"/></g></svg>
   <h2 class="big">One system, two products</h2>
-  <div class="two"><p>When the portal work was finished, GTEEX gave me the drone interface as a second project. The system went beyond the product it was made for.</p><p>The developers responded well to it. I don’t have usage numbers, so I’m not claiming any.</p></div>
-</section>
-
-<section class="light said" id="said">
-  <h2>What the client said</h2>
-  <figure><blockquote><p>“I worked with Nitesh at GTEEX on a challenging project involving drone control and integration with a web portal. <mark>His ability to move between these technologies with precision was impressive.</mark></p><p>Beyond the excellent technical delivery, Nitesh showed an extremely professional and mature attitude throughout the project. If you’re looking for someone who delivers consistent results and has a clear view of complex systems, Nitesh is the right choice.”</p></blockquote>
-    <figcaption><b>Client at GTEEX</b><span>Translated from Portuguese</span></figcaption></figure>
+  <div class="two"><p>When the portal work was finished, the company gave me the drone interface as a second project. The system went beyond the product it was made for.</p><p>The developers responded well to it. I don’t have usage numbers, so I’m not claiming any.</p></div>
 </section>
 
 <section class="light">
@@ -160,7 +159,7 @@ figcaption{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:32px}
 </main>
 <footer>
   <p>Read another case study</p>
-  <h2><a href="../homerevise/">HomeRevise: people opened the pricing page, and nobody paid</a></h2>
+  <h2><a href="../learning-app-pricing/">School learning app: why would a parent pay?</a></h2>
   <div class="end"><b>Nitesh Malap</b><a href="https://www.linkedin.com/in/niteshamalap-product-builder/">LinkedIn</a><a href="https://x.com/niteshamalap">Twitter</a><a href="#top">Back to top</a></div>
 </footer>
 <div id="ring" aria-hidden="true"><i></i></div><div id="tag" aria-hidden="true"><span></span></div><div id="dot" aria-hidden="true"></div>
